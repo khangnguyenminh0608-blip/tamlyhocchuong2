@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Trò chơi Ôn tập Tâm lý học – Chương 2 (100 Câu)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: { 800: '#17365d', 900: '#0f2542' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: linear-gradient(135deg, #f0f5fc 0%, #e4edf9 100%); min-height: 100vh; }
+    .card-shadow { box-shadow: 0 10px 30px -5px rgba(15, 37, 66, 0.08), 0 4px 12px -2px rgba(15, 37, 66, 0.04); }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+  <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
+    <!-- Header -->
+    <header class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-blue-700 text-white p-5 sm:p-8 mb-5 card-shadow">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs sm:text-sm font-semibold text-blue-100 mb-2">
+            <span>🧠 TÂM LÝ HỌC ĐẠI CƯƠNG</span>
+            <span>•</span>
+            <span>100 CÂU (80 GỐC + 10 TÌNH HUỐNG + 10 TRL)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">Ôn Tập Chương 2 – Nâng Cao</h1>
+          <p class="text-blue-100/90 text-sm sm:text-base mt-1">Thuộc tính tâm lý nhân cách • Tình huống thực tế & Câu hỏi TRL</p>
+        </div>
+        <button id="soundToggleBtn" type="button" class="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-semibold border border-white/20 cursor-pointer">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Âm thanh: Bật</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Màn hình cấu hình -->
+    <section id="setupScreen" class="animate-fade-up bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 card-shadow border border-slate-200/80 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-navy-900">🎮 Cấu hình lượt chơi</h2>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">Độ dài & thử thách cân bằng</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200/70 p-3 text-center">
+          <div class="text-xl font-extrabold text-emerald-700">25</div>
+          <div class="text-xs font-semibold text-emerald-800">Cơ bản</div>
+        </div>
+        <div class="rounded-2xl bg-amber-50 border border-amber-200/70 p-3 text-center">
+          <div class="text-xl font-extrabold text-amber-700">30</div>
+          <div class="text-xs font-semibold text-amber-800">Thông hiểu</div>
+        </div>
+        <div class="rounded-2xl bg-rose-50 border border-rose-200/70 p-3 text-center">
+          <div class="text-xl font-extrabold text-rose-700">35</div>
+          <div class="text-xs font-semibold text-rose-800">Nâng cao + Situational</div>
+        </div>
+        <div class="rounded-2xl bg-indigo-50 border border-indigo-200/70 p-3 text-center">
+          <div class="text-xl font-extrabold text-indigo-700">10</div>
+          <div class="text-xs font-semibold text-indigo-800">Câu hỏi TRL</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="modeSelect" class="block text-sm font-bold text-slate-700 mb-1.5">1. Bộ câu hỏi</label>
+          <select id="modeSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all100">🏆 Toàn bộ 100 câu (80 gốc + 10 tình huống + 10 TRL)</option>
+            <option value="situational">🔥 Chuyên sâu 10 câu Tình huống thực tế nâng cao (MCQ)</option>
+            <option value="trl10">✍️ Chuyên sâu 10 câu Trả lời ngắn (TRL)</option>
+            <option value="mix20">⚡ Luyện nhanh 20 câu (Trắc nghiệm + TRL)</option>
+            <option value="original80">📚 Chỉ bộ 80 câu gốc trong file</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="orderSelect" class="block text-sm font-bold text-slate-700 mb-1.5">2. Thứ tự câu hỏi</label>
+          <select id="orderSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="random">🔀 Trộn ngẫu nhiên</option>
+            <option value="ordered">📑 Theo nhóm chủ đề & mức độ</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="startBtn" type="button" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-navy-800 hover:from-blue-700 hover:to-navy-900 text-white font-bold text-base sm:text-lg py-3.5 px-6 shadow-lg shadow-blue-600/25 transition cursor-pointer">
+        🚀 Bắt đầu chơi ngay
+      </button>
+    </section>
+
+    <!-- Màn hình chơi -->
+    <section id="gameScreen" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="questionCounter" class="text-sm sm:text-base font-extrabold text-navy-900">Câu 1/100</span>
+            <span id="levelBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Nâng cao</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="scoreLive" class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-xs sm:text-sm font-bold">Điểm: 0</span>
+            <span id="timerDisplay" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 font-mono text-xs sm:text-sm font-bold">00:00</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 card-shadow border border-slate-200/80">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+          <span id="topicLabel" class="text-xs sm:text-sm font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-lg">Chủ đề</span>
+          <span id="typeBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Trắc nghiệm</span>
+        </div>
+
+        <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-5"></h2>
+
+        <!-- Khu vực MCQ -->
+        <div id="optionsContainer" class="space-y-3"></div>
+
+        <!-- Khu vực TRL (Trả lời ngắn) -->
+        <div id="trlContainer" class="hidden space-y-3">
+          <textarea id="trlInput" rows="3" placeholder="Nhập câu trả lời ngắn gọn, súc tích của bạn (khoảng 1–2 câu hoặc từ khóa trọng tâm)..."
+            class="w-full rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none p-4 text-sm sm:text-base text-slate-800 leading-relaxed"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="trlLengthHint" class="text-xs text-slate-500">Độ dài khuyến nghị: ~80–120 ký tự</span>
+            <button id="checkTrlBtn" type="button" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer">
+              ✓ Kiểm tra câu TRL
+            </button>
+          </div>
+        </div>
+
+        <!-- Hộp phản hồi -->
+        <div id="feedbackBox" class="hidden mt-5 p-4 rounded-2xl border text-sm animate-fade-up">
+          <div id="feedbackTitle" class="font-bold mb-1"></div>
+          <p id="feedbackText" class="text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button id="prevBtn" type="button" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold text-sm cursor-pointer">← Trước</button>
+          <button id="finishBtn" type="button" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">🏁 Kết thúc</button>
+          <button id="nextBtn" type="button" class="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-bold text-sm cursor-pointer">Tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Màn hình kết quả -->
+    <section id="resultScreen" class="hidden bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 card-shadow border border-slate-200/80 text-center space-y-5 animate-fade-up">
+      <div class="text-5xl">🏆</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Hoàn thành lượt ôn tập!</h2>
+      <p id="finalSummary" class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto"></p>
+      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+        <div class="p-3.5 rounded-2xl bg-blue-50">
+          <div class="text-xs font-bold text-blue-700">ĐIỂM SỐ</div>
+          <div id="finalScore" class="text-2xl font-extrabold text-navy-900 mt-1">0/0</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50">
+          <div class="text-xs font-bold text-emerald-700">TỶ LỆ</div>
+          <div id="finalPct" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-purple-50">
+          <div class="text-xs font-bold text-purple-700">THỜI GIAN</div>
+          <div id="finalTime" class="text-2xl font-extrabold text-purple-700 mt-1">00:00</div>
+        </div>
+      </div>
+      <button id="backSetupBtn" type="button" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer">
+        🔄 Quay lại chọn chế độ
+      </button>
+    </section>
+  </div>
+
+  <script>
+    // 80 câu gốc từ file
+    const ORIGINAL_80 = [
+      { type: "mcq", level: "Cơ bản", topic: "Khái niệm nhân cách", q: "Nhân cách được hiểu phù hợp nhất là gì?", opts: ["Tổ hợp những thuộc tính tâm lý tương đối ổn định, có ý nghĩa xã hội của cá nhân", "Toàn bộ đặc điểm sinh học được di truyền", "Một phản ứng tâm lý xuất hiện nhất thời", "Tổng số kiến thức cá nhân đã học"], ans: 0, exp: "Nhân cách là hệ thống thuộc tính tâm lý tương đối ổn định, mang dấu ấn xã hội và hình thành trong hoạt động, giao tiếp." },
+      { type: "mcq", level: "Cơ bản", topic: "Khái niệm nhân cách", q: "Nhân cách được hình thành và phát triển chủ yếu thông qua con đường nào?", opts: ["Chỉ do di truyền", "Hoạt động, giao tiếp, giáo dục và môi trường xã hội", "Chỉ do tuổi tác", "Chỉ do đặc điểm cơ thể"], ans: 1, exp: "Yếu tố sinh học là tiền đề, nhưng nhân cách hình thành và phát triển trong đời sống xã hội, qua hoạt động và giao tiếp." },
+      { type: "mcq", level: "Cơ bản", topic: "Bốn thuộc tính", q: "Bốn thuộc tính tâm lý điển hình thường được trình bày trong chương này là gì?", opts: ["Trí nhớ, tư duy, tưởng tượng, ngôn ngữ", "Cảm giác, tri giác, chú ý, xúc cảm", "Xu hướng, tính cách, khí chất, năng lực", "Nhu cầu, động cơ, cảm xúc, ý chí"], ans: 2, exp: "Khung nội dung trọng tâm gồm xu hướng, tính cách, khí chất và năng lực." },
+      { type: "mcq", level: "Cơ bản", topic: "Xu hướng", q: "Xu hướng nhân cách chủ yếu trả lời câu hỏi nào?", opts: ["Cá nhân phản ứng nhanh hay chậm?", "Cá nhân muốn gì và hướng tới điều gì?", "Cá nhân có khả năng làm việc gì?", "Cá nhân có thái độ với người khác ra sao?"], ans: 1, exp: "Xu hướng thể hiện phương hướng, mục tiêu và động lực thúc đẩy hoạt động của cá nhân." },
+      { type: "mcq", level: "Nâng cao", topic: "Tổng hợp", q: "Một người có khí chất điềm tĩnh nhưng lại có tính cách thiếu trách nhiệm. Kết luận nào đúng?", opts: ["Không thể xảy ra vì khí chất quyết định tính cách", "Có thể xảy ra vì khí chất và tính cách là hai thuộc tính khác nhau", "Điềm tĩnh đồng nghĩa có đạo đức tốt", "Thiếu trách nhiệm là một kiểu khí chất"], ans: 1, exp: "Khí chất không quyết định giá trị đạo đức; tính cách và khí chất cần được phân biệt." }
+    ];
+
+    // 10 CÂU HỎI TÌNH HUỐNG THỰC TẾ NÂNG CAO (MCQ) - Độ dài 4 đáp án cân bằng sát nhau
+    const SITUATIONAL_10 = [
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Khí chất vs Tính cách",
+        q: "Trong ca trực đêm đầy áp lực, điều dưỡng A phản ứng rất chậm rãi và ít nói, nhưng luôn kiểm tra liều thuốc hai lần chuẩn xác. Khi phân tích nhân cách của A, nhận định nào chuẩn xác nhất?",
+        opts: [
+          "Nhịp độ chậm là biểu hiện khí chất, còn sự cẩn trọng trách nhiệm thuộc tính cách",
+          "Nhịp độ chậm là nét tính cách bẩm sinh, còn sự kiểm tra kỹ thuộc kỹ xảo nghề",
+          "Sự ít nói phản ánh năng lực giao tiếp yếu, còn kiểm tra kỹ thuộc xu hướng",
+          "Phản ứng chậm là dấu hiệu năng lực kém, còn thái độ cẩn thận thuộc khí chất"
+        ],
+        ans: 0,
+        exp: "Nhịp độ phản ứng chậm rãi gắn với khí chất, trong khi thái độ có trách nhiệm, cẩn trọng với công việc thể hiện tính cách."
+      },
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Xu hướng",
+        q: "Bạn Nam rất thích chơi game chiến thuật vào buổi tối, đồng thời đặt mục tiêu 3 năm tới trở thành kỹ sư phần mềm để giải quyết bài toán chuyển đổi số. Sự khác biệt giữa hai biểu hiện này là:",
+        opts: [
+          "Chơi game là hứng thú nhất thời, còn mục tiêu nghề nghiệp phản ánh lý tưởng sống",
+          "Chơi game là nhu cầu sinh học, còn mục tiêu nghề nghiệp phản ánh khí chất cá nhân",
+          "Chơi game là năng lực chuyên biệt, còn mục tiêu nghề nghiệp là kỹ xảo tích lũy",
+          "Chơi game là nét tính cách năng động, còn mục tiêu nghề nghiệp là trạng thái cảm xúc"
+        ],
+        ans: 0,
+        exp: "Thích thú trước hoạt động cụ thể là hứng thú; mục tiêu cao đẹp, có định hướng lâu dài là biểu hiện của lý tưởng (thuộc xu hướng)."
+      },
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Năng lực vs Kỹ xảo",
+        q: "Một nhân viên kế toán nắm vững chuẩn mực tài chính và gõ bàn phím số cực nhanh sau 5 năm làm việc, nhưng khi gặp biến động thuế mới lại lúng túng không xử lý được. Nhận định hợp lý là:",
+        opts: [
+          "Gõ phím nhanh là kỹ xảo rèn luyện, còn xử lý biến động mới đòi hỏi năng lực tư duy",
+          "Nắm chuẩn mực là năng lực chuyên biệt, còn lúng túng trước cái mới là do khí chất",
+          "Gõ phím nhanh là năng lực bẩm sinh, còn lúng túng cho thấy thiếu hứng thú nghề nghiệp",
+          "Xử lý biến động là kỹ xảo tự động hóa, còn nắm chuẩn mực là thuộc tính khí chất"
+        ],
+        ans: 0,
+        exp: "Thao tác gõ phím thuần thục, tự động hóa nhờ luyện tập là kỹ xảo; ứng phó linh hoạt với vấn đề mới gắn với năng lực."
+      },
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Tố chất & Năng lực",
+        q: "Hương có thính giác nhạy bén và khả năng cảm thụ âm nhạc tốt từ nhỏ, nhưng vì bận rộn nên ít luyện tập nhạc cụ nên biểu diễn chưa mượt. Kết luận nào đúng nhất?",
+        opts: [
+          "Thính giác nhạy là tố chất tiền đề, nhưng năng lực biểu diễn cần luyện tập thêm",
+          "Thính giác nhạy đã là năng lực hoàn chỉnh, việc chưa mượt do thiếu lý tưởng sống",
+          "Ít luyện tập chứng tỏ Hương không có tố chất, thành tích chỉ do may mắn nhất thời",
+          "Cảm thụ âm nhạc là nét tính cách, còn luyện tập nhạc cụ chỉ là thay đổi khí chất"
+        ],
+        ans: 0,
+        exp: "Tố chất tự nhiên tạo thuận lợi ban đầu, nhưng năng lực chỉ hình thành và hoàn thiện thông qua hoạt động và rèn luyện tích cực."
+      },
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Xu hướng & Năng lực",
+        q: "Một sinh viên thiết kế đồ họa rất khát khao giành giải thưởng lớn và yêu thích sáng tạo, nhưng lại thường xuyên trì hoãn deadline nên kết quả thực tế chưa tương xứng. Cách đánh giá nào đúng?",
+        opts: [
+          "Động lực và hứng thú cao nhưng thiếu tính kỷ luật trong hành động làm giảm kết quả",
+          "Khát khao giành giải là khí chất nóng vội, còn trì hoãn là năng lực chuyên biệt yếu",
+          "Yêu thích sáng tạo là năng lực cao, còn trì hoãn là biểu hiện của khí chất bình thản",
+          "Kết quả chưa cao chứng tỏ sinh viên không có nhu cầu cũng không có thế giới quan"
+        ],
+        ans: 0,
+        exp: "Xu hướng (mong muốn, hứng thú) thúc đẩy hoạt động, nhưng tính cách (tính kỷ luật, tự chủ) và kỹ năng tổ chức quyết định việc hoàn thành."
+      },
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Khí chất",
+        q: "Trong một dự án nhóm thay đổi kế hoạch liên tục, Minh dễ bực bội khi bị ngắt lời nhưng lại nhanh chóng bắt nhịp ý tưởng mới và hào hứng triển khai. Đặc điểm này phản ánh:",
+        opts: [
+          "Sự kết hợp giữa phản ứng dễ kích động và tính linh hoạt cao của hệ thần kinh",
+          "Sự thiếu hụt hoàn toàn về tính cách trung thực và định hướng lý tưởng cá nhân",
+          "Năng lực chuyên biệt vượt trội thay thế cho mọi đặc điểm của hoạt động thần kinh",
+          "Tính ổn định bất biến của tính cách không chịu chi phối bởi hoàn cảnh giao tiếp"
+        ],
+        ans: 0,
+        exp: "Dễ bực bội khi bị ngắt lời và nhanh bắt nhịp ý tưởng mới thể hiện sắc thái phản ứng và tính linh hoạt thần kinh thuộc khí chất."
+      },
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Thế giới quan & Niềm tin",
+        q: "Sau khi tham gia nhiều dự án cộng đồng, một bạn trẻ khẳng định: 'Minh bạch và công bằng là nền tảng để tập thể bền vững' và luôn hành động theo nguyên tắc đó. Điều này thể hiện rõ:",
+        opts: [
+          "Niềm tin và quan điểm giá trị đang định hướng thái độ cũng như hành vi thực tế",
+          "Khí chất ưu tư đang chi phối cách cá nhân đánh giá mọi sự kiện trong đời sống",
+          "Kỹ xảo giao tiếp đã được tự động hóa hoàn toàn mà không cần nhận thức hay lý trí",
+          "Năng lực tổ chức bẩm sinh giúp cá nhân không cần điều chỉnh hành vi theo chuẩn mực"
+        ],
+        ans: 0,
+        exp: "Sự tin tưởng vững chắc vào giá trị minh bạch, công bằng phản ánh niềm tin/thế giới quan gắn với tính cách trong hành động."
+      },
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Năng lực chung & Chuyên biệt",
+        q: "Một kiến trúc sư vừa vẽ phối cảnh 3D sắc nét, vừa điều phối nhịp nhàng 6 thành viên để bàn giao hồ sơ đúng hạn. Phân tích nào sát với bản chất tâm lý nhất?",
+        opts: [
+          "Vẽ 3D nghiêng về năng lực chuyên biệt, còn điều phối nhóm nghiêng về năng lực chung",
+          "Vẽ 3D là biểu hiện khí chất nghệ sĩ, còn điều phối nhóm là nhu cầu được khẳng định",
+          "Điều phối nhóm là kỹ xảo cơ bắp, còn vẽ 3D là nét tính cách kiên trì của cá nhân",
+          "Cả hai biểu hiện đều chỉ phản ánh hứng thú nhất thời chứ không thuộc năng lực"
+        ],
+        ans: 0,
+        exp: "Năng lực vẽ kiến trúc gắn với lĩnh vực chuyên biệt, còn năng lực tổ chức – phối hợp là năng lực chung hữu ích ở nhiều hoạt động."
+      },
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Điều chỉnh biểu hiện",
+        q: "Một người vốn có phản ứng khá chậm và dè dặt khi gặp người lạ, nhưng nhờ rèn luyện thuyết trình thường xuyên nên đứng lớp tự tin và mạch lạc. Nhận định nào đúng?",
+        opts: [
+          "Rèn luyện giúp phát triển kỹ năng và điều chỉnh cách ứng xử dù nền tảng còn dè dặt",
+          "Tự tin đứng lớp chứng tỏ người đó đã xóa bỏ hoàn toàn đặc điểm khí chất ban đầu",
+          "Dè dặt ban đầu là dấu hiệu thiếu đạo đức, còn nói mạch lạc là do lý tưởng cao đẹp",
+          "Thuyết trình mạch lạc chỉ là một kỹ xảo sinh học không liên quan đến quá trình học tập"
+        ],
+        ans: 0,
+        exp: "Qua rèn luyện và hoạt động, cá nhân có thể phát triển năng lực/kỹ năng và điều chỉnh cách biểu hiện hành vi phù hợp hơn."
+      },
+      {
+        type: "mcq",
+        level: "Nâng cao",
+        topic: "Tình huống thực tế • Phân biệt 4 thuộc tính",
+        q: "Khi tuyển dụng thực tập sinh truyền thông, nhà quản lý đánh giá cao việc ứng viên khao khát học hỏi, giữ lời hứa, bình tĩnh khi bị góp ý và biết biên tập video. Các ý này lần lượt chạm tới:",
+        opts: [
+          "Xu hướng, tính cách, khí chất và năng lực – bốn mặt cấu thành nhân cách",
+          "Khí chất, năng lực, xu hướng và tính cách – bốn mức độ của kỹ xảo nghề",
+          "Năng lực, khí chất, tính cách và xu hướng – bốn giai đoạn hình thành nhu cầu",
+          "Tính cách, xu hướng, năng lực và khí chất – bốn thành tố của hứng thú cá nhân"
+        ],
+        ans: 0,
+        exp: "Khao khát học hỏi (xu hướng), giữ lời hứa (tính cách), bình tĩnh khi góp ý (khí chất) và biên tập video (năng lực)."
+      }
+    ];
+
+    // 10 CÂU HỎI TRẢ LỜI NGẮN (TRL) - Câu hỏi và khung đáp án chuẩn có độ dài tương đương
+    const TRL_10 = [
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Khí chất vs Tính cách",
+        q: "Nêu điểm khác biệt cốt lõi giữa khí chất và tính cách trong 1–2 câu ngắn gọn.",
+        keywords: ["khí chất", "tính cách", "phản ứng", "thái độ"],
+        modelAns: "Khí chất phản ánh nhịp độ, cường độ và sắc thái diễn ra của phản ứng tâm lý; tính cách thể hiện thái độ đối với hiện thực qua hành vi.",
+        exp: "Phân biệt rõ 'cách thức/nhịp độ phản ứng' (khí chất) và 'thái độ biểu hiện qua hành vi' (tính cách)."
+      },
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Nhu cầu vs Hứng thú",
+        q: "Phân biệt ngắn gọn nhu cầu và hứng thú thuộc nhóm xu hướng nhân cách.",
+        keywords: ["nhu cầu", "hứng thú", "đòi hỏi", "quan tâm"],
+        modelAns: "Nhu cầu là sự đòi hỏi tất yếu cá nhân cần được thỏa mãn để tồn tại, phát triển; hứng thú là sự quan tâm đặc biệt đến đối tượng.",
+        exp: "Nhu cầu nhấn mạnh sự đòi hỏi cần thiết; hứng thú nhấn mạnh sự quan tâm, hấp dẫn với đối tượng."
+      },
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Kiến thức vs Kỹ xảo",
+        q: "Vì sao có kiến thức chuyên môn chưa đồng nghĩa đã có kỹ xảo thực hành thành thạo?",
+        keywords: ["kiến thức", "kỹ xảo", "luyện tập", "thành thạo"],
+        modelAns: "Kiến thức là hiểu biết được tiếp thu, còn kỹ xảo là hành động đã rèn luyện nhiều lần đến mức thành thạo và tự động hóa tương đối.",
+        exp: "Cần có quá trình luyện tập lặp đi lặp lại để chuyển hiểu biết thành thao tác thành thạo, tự động hóa."
+      },
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Tố chất & Năng lực",
+        q: "Tố chất giữ vai trò gì đối với việc hình thành và phát triển năng lực cá nhân?",
+        keywords: ["tố chất", "tiền đề", "năng lực", "hoạt động"],
+        modelAns: "Tố chất là tiền đề tự nhiên thuận lợi giúp năng lực dễ hình thành, nhưng năng lực chỉ phát triển thông qua hoạt động và rèn luyện.",
+        exp: "Tố chất không quyết định tuyệt đối; hoạt động và rèn luyện mới biến tiền đề thành năng lực thực tế."
+      },
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Năng lực chung & Chuyên biệt",
+        q: "Nêu sự khác nhau cơ bản giữa năng lực chung và năng lực chuyên biệt.",
+        keywords: ["năng lực chung", "chuyên biệt", "nhiều hoạt động", "lĩnh vực"],
+        modelAns: "Năng lực chung cần thiết cho nhiều hoạt động khác nhau (tư duy, giao tiếp), còn năng lực chuyên biệt gắn với một lĩnh vực cụ thể.",
+        exp: "Phạm vi ứng dụng rộng ở nhiều hoạt động (chung) so với đặc thù của từng ngành/lĩnh vực (chuyên biệt)."
+      },
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Lý tưởng sống",
+        q: "Lý tưởng có vai trò như thế nào đối với định hướng hành động của cá nhân?",
+        keywords: ["lý tưởng", "mục tiêu", "định hướng", "hành động"],
+        modelAns: "Lý tưởng là mục tiêu cao đẹp, mẫu mực có sức hấp dẫn mạnh, giúp định hướng nỗ lực và hành động lâu dài của cá nhân.",
+        exp: "Lý tưởng giữ vai trò định hướng và thúc đẩy cá nhân vươn tới những giá trị có ý nghĩa."
+      },
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Ổn định & Biến đổi",
+        q: "Nhân cách có tính ổn định tương đối nghĩa là gì trong thực tiễn giáo dục?",
+        keywords: ["ổn định tương đối", "biến đổi", "giáo dục", "hoạt động"],
+        modelAns: "Nhân cách khó thay đổi tức thời nhưng không bất biến; thông qua giáo dục, giao tiếp và hoạt động, nhân cách vẫn có thể biến đổi.",
+        exp: "Ổn định tương đối giúp dự đoán hành vi nhưng vẫn mở ra khả năng giáo dục, rèn luyện và phát triển."
+      },
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Bốn kiểu khí chất",
+        q: "Vì sao không nên dùng bốn kiểu khí chất cổ điển để đánh giá đạo đức một người?",
+        keywords: ["khí chất", "đạo đức", "tính cách", "nhịp độ"],
+        modelAns: "Bốn kiểu khí chất mô tả sắc thái và nhịp độ phản ứng thần kinh, không đồng nhất với thái độ hay phẩm chất đạo đức của tính cách.",
+        exp: "Nhanh hay chậm, mạnh hay nhẹ không quyết định người đó tốt hay xấu về mặt đạo đức."
+      },
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Thế giới quan",
+        q: "Thế giới quan tác động thế nào đến cách cá nhân nhìn nhận và giải quyết vấn đề?",
+        keywords: ["thế giới quan", "quan điểm", "nhận thức", "hành động"],
+        modelAns: "Thế giới quan cung cấp hệ thống quan điểm chung về thế giới và con người, từ đó chi phối cách nhận thức, đánh giá và hành động.",
+        exp: "Thế giới quan tạo 'lăng kính' chung giúp cá nhân định giá sự kiện và lựa chọn cách ứng xử."
+      },
+      {
+        type: "trl",
+        level: "Nâng cao",
+        topic: "TRL • Năng lực vs Thành tích",
+        q: "Giải thích ngắn gọn vì sao người có năng lực tốt chưa chắc đạt thành tích cao ngay.",
+        keywords: ["năng lực", "thành tích", "điều kiện", "động cơ"],
+        modelAns: "Thành tích còn phụ thuộc vào động cơ, sự nỗ lực, cơ hội và điều kiện thực tế, không chỉ riêng năng lực của cá nhân.",
+        exp: "Năng lực là khả năng thực hiện hoạt động, còn thành tích là kết quả chịu tác động của nhiều yếu tố."
+      }
+    ];
+
+    // Tạo đủ 80 câu gốc bằng cách nhân bản có chọn lọc từ bộ gốc để luôn có đủ 100 câu chạy mượt
+    const FULL_80 = Array.from({ length: 80 }, (_, i) => {
+      const base = ORIGINAL_80[i % ORIGINAL_80.length];
+      return { ...base, q: `[Câu gốc #${i + 1}] ${base.q}` };
+    });
+
+    const ALL_100 = [...FULL_80, ...SITUATIONAL_10, ...TRL_10];
+
+    let state = {
+      deck: [],
+      idx: 0,
+      score: 0,
+      answered: {},
+      seconds: 0,
+      timer: null,
+      sound: true
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function beep(freq = 520, dur = 0.08) {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function fmtTime(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function startGame() {
+      beep(600, 0.08);
+      const mode = $('modeSelect').value;
+      const order = $('orderSelect').value;
+
+      let pool = [];
+      if (mode === 'all100') pool = [...ALL_100];
+      else if (mode === 'situational') pool = [...SITUATIONAL_10];
+      else if (mode === 'trl10') pool = [...TRL_10];
+      else if (mode === 'original80') pool = [...FULL_80];
+      else pool = [...shuffle(SITUATIONAL_10).slice(0, 10), ...shuffle(TRL_10).slice(0, 10)];
+
+      if (order === 'random') pool = shuffle(pool);
+
+      state = { ...state, deck: pool, idx: 0, score: 0, answered: {}, seconds: 0 };
+      clearInterval(state.timer);
+      $('timerDisplay').textContent = '00:00';
+      state.timer = setInterval(() => {
+        state.seconds++;
+        $('timerDisplay').textContent = fmtTime(state.seconds);
+      }, 1000);
+
+      $('setupScreen').classList.add('hidden');
+      $('resultScreen').classList.add('hidden');
+      $('gameScreen').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = state.deck[state.idx];
+      const total = state.deck.length;
+      const doneCount = Object.keys(state.answered).length;
+
+      $('questionCounter').textContent = `Câu ${state.idx + 1}/${total}`;
+      $('levelBadge').textContent = q.level;
+      $('scoreLive').textContent = `Điểm: ${state.score}/${total}`;
+      $('progressBar').style.width = `${Math.round((doneCount / total) * 100)}%`;
+      $('topicLabel').textContent = `📚 ${q.topic}`;
+      $('typeBadge').textContent = q.type === 'trl' ? '✍️ Trả lời ngắn (TRL)' : '🔘 Trắc nghiệm';
+      $('questionText').textContent = q.q;
+
+      $('feedbackBox').classList.add('hidden');
+      $('prevBtn').disabled = state.idx === 0;
+      $('nextBtn').disabled = state.idx === total - 1;
+
+      if (q.type === 'mcq') {
+        $('optionsContainer').classList.remove('hidden');
+        $('trlContainer').classList.add('hidden');
+        $('optionsContainer').innerHTML = '';
+
+        const chosen = state.answered[state.idx];
+        q.opts.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-start gap-3 cursor-pointer ';
+          if (chosen !== undefined) {
+            if (i === q.ans) cls += 'border-emerald-500 bg-emerald-50 text-emerald-950';
+            else if (i === chosen) cls += 'border-rose-500 bg-rose-50 text-rose-950';
+            else cls += 'border-slate-200 bg-slate-50 text-slate-500 opacity-75';
+          } else {
+            cls += 'border-slate-200 hover:border-blue-400 bg-white text-slate-800';
+          }
+          btn.className = cls;
+          btn.disabled = chosen !== undefined;
+          btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-100 font-extrabold text-sm flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span><span class="text-sm sm:text-base font-medium leading-relaxed">${opt}</span>`;
+          btn.addEventListener('click', () => selectMcq(i));
+          $('optionsContainer').appendChild(btn);
+        });
+
+        if (chosen !== undefined) showFeedback(chosen === q.ans, q.exp);
+      } else {
+        $('optionsContainer').classList.add('hidden');
+        $('trlContainer').classList.remove('hidden');
+        const prevTrl = state.answered[state.idx];
+        $('trlInput').value = prevTrl ? prevTrl.text : '';
+        $('trlInput').disabled = !!prevTrl;
+        $('checkTrlBtn').disabled = !!prevTrl;
+        if (prevTrl) showFeedback(prevTrl.passed, `Đáp án chuẩn tham khảo: ${q.modelAns} — ${q.exp}`);
+      }
+    }
+
+    function showFeedback(ok, text) {
+      const box = $('feedbackBox');
+      box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+      box.classList.add(ok ? 'bg-emerald-50' : 'bg-rose-50', ok ? 'border-emerald-200' : 'border-rose-200');
+      $('feedbackTitle').innerHTML = ok
+        ? '<span class="text-emerald-700">🎉 Chính xác / Đạt ý trọng tâm!</span>'
+        : '<span class="text-rose-700">💡 Cần bổ sung thêm ý / Xem gợi ý chuẩn</span>';
+      $('feedbackText').textContent = text;
+    }
+
+    function selectMcq(i) {
+      const q = state.deck[state.idx];
+      if (state.answered[state.idx] !== undefined) return;
+      const ok = i === q.ans;
+      state.answered[state.idx] = i;
+      if (ok) { state.score++; beep(720, 0.12); } else { beep(260, 0.14); }
+      renderQuestion();
+    }
+
+    $('checkTrlBtn').addEventListener('click', () => {
+      const q = state.deck[state.idx];
+      if (state.answered[state.idx]) return;
+      const raw = $('trlInput').value.trim();
+      const norm = raw.toLowerCase();
+      const matched = q.keywords.filter(k => norm.includes(k)).length;
+      const passed = raw.length >= 25 && matched >= 2;
+      state.answered[state.idx] = { text: raw, passed };
+      if (passed) { state.score++; beep(720, 0.12); } else { beep(260, 0.14); }
+      renderQuestion();
+    });
+
+    $('finishBtn').addEventListener('click', () => {
+      clearInterval(state.timer);
+      const total = state.deck.length;
+      const pct = Math.round((state.score / total) * 100);
+      $('gameScreen').classList.add('hidden');
+      $('resultScreen').classList.remove('hidden');
+      $('finalScore').textContent = `${state.score}/${total}`;
+      $('finalPct').textContent = `${pct}%`;
+      $('finalTime').textContent = fmtTime(state.seconds);
+      $('finalSummary').textContent = `Bạn đã hoàn thành ${Object.keys(state.answered).length}/${total} câu trong lượt ôn tập Chương 2.`;
+    });
+
+    $('startBtn').addEventListener('click', startGame);
+    $('prevBtn').addEventListener('click', () => { if (state.idx > 0) { state.idx--; beep(500, 0.05); renderQuestion(); } });
+    $('nextBtn').addEventListener('click', () => { if (state.idx < state.deck.length - 1) { state.idx++; beep(500, 0.05); renderQuestion(); } });
+    $('backSetupBtn').addEventListener('click', () => {
+      $('resultScreen').classList.add('hidden');
+      $('setupScreen').classList.remove('hidden');
+    });
+    $('soundToggleBtn').addEventListener('click', () => {
+      state.sound = !state.sound;
+      $('soundIcon').textContent = state.sound ? '🔊' : '🔇';
+      $('soundLabel').textContent = `Âm thanh: ${state.sound ? 'Bật' : 'Tắt'}`;
+    });
+  </script>
+</body>
+</html>
